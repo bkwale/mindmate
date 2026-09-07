@@ -4,11 +4,18 @@
   "short_name": "MindM8",
   "description": "A quiet space for the thoughts you carry alone. Guided reflections for emotional clarity.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#f5f3ef",
   "theme_color": "#4d908a",
   "orientation": "portrait-primary",
+  "lang": "en",
+  "dir": "ltr",
   "categories": ["health", "lifestyle"],
+  "iarc_rating_id": "",
+  "prefer_related_applications": false,
+  "related_applications": [],
   "icons": [
     {
       "src": "/icon-192.png",
@@ -42,7 +49,13 @@
       "type": "image/png",
       "form_factor": "wide",
       "label": "MindM8 home screen"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "MindM8 guided reflection"
     }
-  ],
-  "prefer_related_applications": false
+  ]
 }
