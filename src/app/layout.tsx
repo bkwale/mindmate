@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import ErrorBoundaryInit from "@/components/ErrorBoundaryInit";
@@ -45,6 +46,11 @@ export default function RootLayout({
         <ErrorBoundaryInit />
         <Analytics />
         <SpeedInsights />
+        <Script id="sw-register" strategy="beforeInteractive">{`
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+          }
+        `}</Script>
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "MindM8 — A space to reflect",
   "short_name": "MindM8",
   "description": "A quiet space for the thoughts you carry alone. Guided reflections for emotional clarity.",
@@ -33,5 +34,15 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "screenshots": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "MindM8 home screen"
+    }
+  ],
+  "prefer_related_applications": false
 }
