@@ -3,7 +3,7 @@
   "name": "MindM8 — A space to reflect",
   "short_name": "MindM8",
   "description": "A quiet space for the thoughts you carry alone. Guided reflections for emotional clarity.",
-  "start_url": "/",
+  "start_url": "/app",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
