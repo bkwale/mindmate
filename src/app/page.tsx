@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import LandingNav from "@/components/LandingNav";
 
 export const metadata: Metadata = {
   title: "MindM8 — Your private space to reflect, track, and grow",
@@ -34,37 +35,7 @@ function ArrowIcon() {
 export default function LandingPage() {
   return (
     <div className="bg-white text-slate-700" style={{ fontFamily: "'DM Sans', system-ui, sans-serif" }}>
-      {/* NAV */}
-      <nav className="fixed top-0 w-full px-6 py-4 flex justify-between items-center z-50 bg-white/90 backdrop-blur-md border-b border-black/5">
-        <Link href="/" className="text-[22px] font-bold text-slate-900 no-underline tracking-tight">
-          Mind<span className="text-mind-500">M8</span>
-        </Link>
-        <ul className="hidden sm:flex gap-7 items-center list-none">
-          <li>
-            <a href="#how-it-works" className="text-sm font-medium text-slate-500 no-underline hover:text-slate-900 transition-colors">
-              How it works
-            </a>
-          </li>
-          <li>
-            <a href="#privacy" className="text-sm font-medium text-slate-500 no-underline hover:text-slate-900 transition-colors">
-              Privacy
-            </a>
-          </li>
-          <li>
-            <a href="#counselors" className="text-sm font-medium text-slate-500 no-underline hover:text-slate-900 transition-colors">
-              For counselors
-            </a>
-          </li>
-          <li>
-            <Link
-              href="/app"
-              className="text-sm font-semibold text-white bg-mind-500 px-5 py-2 rounded-lg no-underline hover:bg-mind-600 transition-colors"
-            >
-              Try MindM8
-            </Link>
-          </li>
-        </ul>
-      </nav>
+      <LandingNav />
 
       {/* HERO */}
       <section className="pt-36 pb-20 px-6 max-w-[800px] mx-auto text-center">
@@ -135,9 +106,14 @@ export default function LandingPage() {
         <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight tracking-tight mb-5">
           Simple, gentle, and built for you
         </h2>
-        <p className="text-[17px] text-slate-500 max-w-[600px] leading-relaxed mb-12">
+        <p className="text-[17px] text-slate-500 max-w-[600px] leading-relaxed mb-4">
           MindM8 meets you where you are. No clinical jargon, no overwhelming
           features. Just a few minutes of reflection when you need it.
+        </p>
+        <p className="text-[14px] text-slate-400 max-w-[600px] leading-relaxed mb-12">
+          MindM8 uses AI to guide your reflections. It is not a therapist and does not
+          provide clinical advice. Your conversations are processed on your device and
+          are never stored on our servers.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
           {[
@@ -391,6 +367,11 @@ export default function LandingPage() {
               Google Play
             </a>
           </div>
+          <p className="text-[13px] text-slate-400 max-w-[520px] mx-auto mb-4 leading-relaxed">
+            MindM8 is an AI powered reflection tool, not a medical device, therapy
+            service, or crisis intervention. If you are in crisis, please
+            contact a local helpline or emergency service.
+          </p>
           <p className="text-[13px] text-slate-500">
             MindM8 is a product of Tech Sanctum O&Uuml; &middot; Harju maakond, Tallinn, Estonia
           </p>
