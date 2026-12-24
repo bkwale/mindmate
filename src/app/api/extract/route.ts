@@ -62,7 +62,7 @@ Respond ONLY with valid JSON in this exact format:
       .join("\n\n");
 
     const response = await anthropic.messages.create({
-      model: "claude-sonnet-4-5-20250929",
+      model: "claude-sonnet-5-6",
       max_tokens: 300,
       system: extractionPrompt,
       messages: [

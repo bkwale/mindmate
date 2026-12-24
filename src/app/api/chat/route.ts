@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
       : messages;
 
     const response = await anthropic.messages.create({
-      model: "claude-sonnet-4-5-20250929",
+      model: "claude-sonnet-5-6",
       max_tokens: generateOpening ? 150 : 500,
       system: systemPrompt,
       messages: apiMessages,
