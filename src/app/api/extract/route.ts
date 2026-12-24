@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import * as Sentry from "@sentry/nextjs";
 
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
@@ -95,9 +96,22 @@ Respond ONLY with valid JSON in this exact format:
     }
   } catch (error: any) {
     console.error("Extraction error:", error);
-    return NextResponse.json(
-      { error: "Theme extraction failed" },
-      { status: 500 }
-    );
+    Sentry.captureException(error, {
+      tags: { endpoint: "extract", model: "claude-sonnet-5-6" },
+      extra: { status: error?.status },
+    });
+
+    // Extraction is non-critical — return a safe fallback
+    // so the user's session still ends gracefully
+    return NextResponse.json({
+      emotion: "unspecified",
+      theme: "Session completed",
+      context: "general",
+      crisis_adjacent: false,
+      energy: "neutral",
+      regulation: "regulated",
+      trigger: null,
+      loop: false,
+    });
   }
 }

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import * as Sentry from "@sentry/nextjs";
 import { BASE_LAYER, SAFETY_LAYER, getSessionLayer, getThemeLayer, getPersonalContextLayer, getRegulationLayer, getLanguageLayer, getOpeningInstruction, SessionMode, SESSION_LIMITS } from "@/lib/prompts";
 
 let kv: any = null;
@@ -133,19 +134,36 @@ export async function POST(req: NextRequest) {
     });
   } catch (error: any) {
     console.error("API error:", error);
+    Sentry.captureException(error, {
+      tags: { endpoint: "chat", model: "claude-sonnet-5-6" },
+      extra: { status: error?.status },
+    });
 
+    // User-friendly messages — never expose internal details
     if (error?.status === 401) {
       return NextResponse.json(
-        { error: "API key not configured. Please add your Anthropic API key to .env.local" },
-        { status: 401 }
+        { error: "MindM8 is having trouble connecting right now. Please try again shortly." },
+        { status: 503 }
       );
     }
 
-    const errorMessage = error?.message || "Something went wrong.";
-    const errorStatus = error?.status || 500;
+    if (error?.status === 429) {
+      return NextResponse.json(
+        { error: "MindM8 is experiencing high demand. Please try again in a moment." },
+        { status: 429 }
+      );
+    }
+
+    if (error?.status === 404 || error?.message?.includes("model")) {
+      return NextResponse.json(
+        { error: "MindM8 is temporarily unavailable. We're working on it." },
+        { status: 503 }
+      );
+    }
+
     return NextResponse.json(
-      { error: `API Error (${errorStatus}): ${errorMessage}` },
-      { status: errorStatus }
+      { error: "Something didn't work on our end. Please try again." },
+      { status: 500 }
     );
   }
 }
